@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>崩坏3 海外舆情周报 · 合集</title>
+  <style>
+    :root {
+      --primary:      #2C3E50;
+      --primary-light:#3d5a73;
+      --bg:           #f8f9fb;
+      --card-bg:      #ffffff;
+      --border:       #eef0f2;
+      --title:        #1a1a2e;
+      --body:         #444;
+      --muted:        #999;
+      --nav-h:        56px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+                   'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      height: var(--nav-h);
+      background: rgba(30,30,40,0.92);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      gap: 12px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-brand {
+      color: rgba(255,255,255,0.9);
+      font-size: 15px; font-weight: 600; letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .topbar-sep { color: rgba(255,255,255,0.2); }
+    .topbar-title {
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+      flex: 1;
+    }
+    .topbar-count {
+      color: rgba(255,255,255,0.35);
+      font-size: 11px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Page hero ── */
+    .page-hero {
+      padding: 48px 40px 36px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .page-label {
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 2px; color: var(--primary); margin-bottom: 8px;
+    }
+    .page-title {
+      font-size: 28px; font-weight: 700; color: var(--title);
+      margin-bottom: 8px;
+    }
+    .page-sub {
+      font-size: 14px; color: var(--muted);
+    }
+
+    /* ── Card grid ── */
+    .grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(44,62,80,0.10);
+      transform: translateY(-2px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-issue {
+      font-size: 10px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--primary);
+      background: rgba(44,62,80,0.08);
+      border-radius: 4px;
+      padding: 3px 10px;
+      white-space: nowrap;
+    }
+    .card-new {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: #fff;
+      background: #e74c3c;
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .card-date {
+      font-size: 16px; font-weight: 700; color: var(--title);
+      line-height: 1.3;
+    }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 11px; color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .chip:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-open {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-align: center;
+    }
+    .btn-open:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: auto;
+      height: var(--nav-h);
+      background: rgba(30,30,40,0.88);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 20px; }
+      .page-hero { padding: 32px 20px 24px; }
+      .grid { padding: 0 20px 40px; }
+      footer { padding: 0 20px; }
+      .page-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-brand">HoYoverse</span>
+  <span class="topbar-sep">·</span>
+  <span class="topbar-title">崩坏3 海外舆情分析周报 — 合集</span>
+  <span class="topbar-count" id="topbarCount"></span>
+</div>
+
+<div class="page-hero">
+  <p class="page-label">Honkai Impact 3rd · Overseas Sentiment</p>
+  <h1 class="page-title">海外舆情分析周报</h1>
+  <p class="page-sub">点击报告卡片或章节标签，在新标签页打开对应内容</p>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  <span style="font-size:10px;color:rgba(255,255,255,0.2);">HoYoverse Internal</span>
+  <span style="font-size:11px;color:rgba(255,255,255,0.35);" id="footerCount"></span>
+</footer>
+
+<script>
+// ── 报告列表配置 ──────────────────────────────────────────────────
+// 新增一期：在数组最前面添加一条，填写 url / date / issue 三个字段
+const REPORTS = [
+  // {
+  //   url:   "https://storage.googleapis.com/sentiment-reports/sentiment-report-XXXXXXXXXX",
+  //   date:  "2026.04.13 — 2026.04.19",
+  //   issue: "Vol.03",
+  // },
+  {
+    url:   "https://storage.googleapis.com/sentiment-reports/sentiment-report-2604162202",
+    date:  "2026.04.06 — 2026.04.12",
+    issue: "Vol.02",
+  },
+  {
+    url:   "https://storage.googleapis.com/sentiment-reports/sentiment-report-2604091917",
+    date:  "2026.03.30 — 2026.04.05",
+    issue: "Vol.01",
+  },
+];
+
+// 章节列表（与报告 HTML 中的 id 一致）
+const SECTIONS = [
+  { id: "overview", label: "数据概览" },
+  { id: "daily",    label: "每日趋势" },
+  { id: "insights", label: "要点概述" },
+  { id: "regional", label: "地区分析" },
+  { id: "cc",       label: "CC 分析"  },
+  { id: "risks",    label: "风险洞察" },
+  { id: "notes",    label: "数据说明" },
+];
+// ─────────────────────────────────────────────────────────────────
+
+function buildGrid() {
+  const grid = document.getElementById("grid");
+  document.getElementById("topbarCount").textContent = `共 ${REPORTS.length} 期`;
+  document.getElementById("footerCount").textContent = `Honkai Impact 3rd · ${REPORTS.length} Reports`;
+
+  REPORTS.forEach((r, i) => {
+    const chips = SECTIONS.map(s =>
+      `<span class="chip" onclick="openSection('${r.url}','${s.id}')">${s.label}</span>`
+    ).join("");
+
+    const isLatest = i === 0;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="card-issue">${r.issue}</span>
+        ${isLatest ? '<span class="card-new">最新</span>' : ''}
+      </div>
+      <div class="card-date">${r.date}</div>
+      <div class="card-chips">${chips}</div>
+      <div class="card-actions">
+        <button class="btn-open" onclick="openReport('${r.url}')">打开完整报告</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openReport(url) {
+  window.open(url, "_blank");
+}
+
+function openSection(url, sectionId) {
+  window.open(`${url}#${sectionId}`, "_blank");
+}
+
+buildGrid();
+</script>
+</body>
+</html>
